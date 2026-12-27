@@ -1,35 +1,100 @@
 :root,
 body[data-theme="aurora"] {
   --bg: #060814;
-  --surface: rgba(16, 22, 46, 0.72);
-  --line: rgba(148, 163, 255, 0.2);
+  --surface: rgba(16, 22, 46, 0.74);
+  --line: rgba(148, 163, 255, 0.22);
   --text: #f3f6ff;
   --muted: #98a4c7;
   --accent-1: #8b5cf6;
   --accent-2: #38bdf8;
   --accent-3: #34d399;
+  --btn-ink: #080a14;
 }
 
 body[data-theme="gold"] {
   --bg: #0c0a07;
   --surface: rgba(30, 24, 16, 0.78);
-  --line: rgba(251, 191, 36, 0.24);
+  --line: rgba(251, 191, 36, 0.26);
   --text: #fffaf0;
   --muted: #cbb89d;
   --accent-1: #f59e0b;
   --accent-2: #fde68a;
   --accent-3: #fb923c;
+  --btn-ink: #120d05;
 }
 
 body[data-theme="sunset"] {
   --bg: #120711;
   --surface: rgba(36, 16, 34, 0.76);
-  --line: rgba(244, 114, 182, 0.24);
+  --line: rgba(244, 114, 182, 0.26);
   --text: #fff5f9;
   --muted: #caa3b9;
   --accent-1: #ec4899;
   --accent-2: #fb7185;
   --accent-3: #c084fc;
+  --btn-ink: #140510;
+}
+
+body[data-theme="ocean"] {
+  --bg: #04111a;
+  --surface: rgba(10, 30, 44, 0.78);
+  --line: rgba(56, 189, 248, 0.26);
+  --text: #ecfeff;
+  --muted: #8fb8cc;
+  --accent-1: #0284c7;
+  --accent-2: #22d3ee;
+  --accent-3: #2dd4bf;
+  --btn-ink: #04111a;
+}
+
+body[data-theme="matrix"] {
+  --bg: #040d09;
+  --surface: rgba(10, 28, 19, 0.8);
+  --line: rgba(52, 211, 153, 0.26);
+  --text: #ecfdf5;
+  --muted: #86b8a2;
+  --accent-1: #10b981;
+  --accent-2: #4ade80;
+  --accent-3: #2dd4bf;
+  --btn-ink: #04120b;
+}
+
+body[data-theme="frost"] {
+  --bg: #eef3fa;
+  --surface: rgba(255, 255, 255, 0.84);
+  --line: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent-1: #4f46e5;
+  --accent-2: #0ea5e9;
+  --accent-3: #10b981;
+  --btn-ink: #ffffff;
+}
+
+/* Font / Text Styles */
+body[data-font="modern"] {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body[data-font="mono"] {
+  --font-display: "JetBrains Mono", monospace;
+  --font-body: "JetBrains Mono", monospace;
+}
+
+body[data-font="serif"] {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body[data-font="cyber"] {
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+}
+
+body[data-font="script"] {
+  --font-display: "Caveat", cursive;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *,
@@ -44,7 +109,7 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body, "Inter", sans-serif);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -119,8 +184,8 @@ body {
 
 .brand h1 {
   margin: 6px 0 4px;
-  font: 700 clamp(1.5rem, 3.2vw, 2.2rem)/1.1 "Space Grotesk", sans-serif;
-  letter-spacing: -0.03em;
+  font: 700 clamp(1.5rem, 3.2vw, 2.2rem)/1.1 var(--font-display, "Space Grotesk", sans-serif);
+  letter-spacing: -0.02em;
 }
 
 .brand p {
@@ -184,9 +249,28 @@ body {
 
 .chip-btn--accent {
   border: 0;
-  color: #080a14;
+  color: var(--btn-ink, #080a14);
   font-weight: 700;
   background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+.style-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--accent-2);
+  color: var(--text);
+  font: 600 0.8rem/1 var(--font-body, "Inter", sans-serif);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  z-index: 30;
+}
+
+.style-toast[hidden] {
+  display: none;
 }
 
 /* Main Stage */
@@ -198,13 +282,22 @@ body {
 }
 
 .hero-year {
-  font: 700 clamp(3.6rem, 11vw, 7.2rem)/0.95 "Space Grotesk", sans-serif;
-  letter-spacing: -0.05em;
-  background: linear-gradient(135deg, #ffffff 20%, var(--accent-2) 60%, var(--accent-1) 100%);
+  font: 700 clamp(3.6rem, 11vw, 7.2rem)/0.95 var(--font-display, "Space Grotesk", sans-serif);
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--text) 16%, var(--accent-2) 58%, var(--accent-1) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 12px 34px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 12px 34px rgba(0, 0, 0, 0.28));
+}
+
+body[data-font="script"] .hero-year {
+  font-size: clamp(4.2rem, 12vw, 8.2rem);
+}
+
+body[data-font="cyber"] .hero-year,
+body[data-font="cyber"] .time-val {
+  letter-spacing: 0.04em;
 }
 
 .countdown {
@@ -214,6 +307,7 @@ body {
 }
 
 .time-card {
+  position: relative;
   padding: 26px 14px;
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -222,10 +316,49 @@ body {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
   display: grid;
   gap: 10px;
+  transition: border-radius 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+/* Card Style Variants */
+body[data-card-style="neon"] .time-card {
+  border: 2px solid var(--accent-2);
+  border-radius: 18px;
+  background: rgba(5, 8, 20, 0.86);
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--accent-2) 34%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--accent-1) 24%, transparent);
+}
+
+body[data-card-style="neon"][data-theme="frost"] .time-card {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+body[data-card-style="minimal"] .time-card {
+  border: 0;
+  border-bottom: 3px solid var(--accent-2);
+  border-radius: 4px;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+body[data-card-style="flip"] .time-card {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 92%, #000) 0%,
+    var(--surface) 49.2%,
+    rgba(0, 0, 0, 0.45) 49.8%,
+    rgba(0, 0, 0, 0.45) 50.6%,
+    var(--surface) 51.2%,
+    color-mix(in srgb, var(--surface) 88%, #000) 100%
+  );
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .time-val {
-  font: 700 clamp(2.4rem, 6vw, 4.4rem)/1 "Space Grotesk", sans-serif;
+  font: 700 clamp(2.4rem, 6vw, 4.4rem)/1 var(--font-display, "Space Grotesk", sans-serif);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   display: inline-block;
@@ -321,9 +454,9 @@ body {
 }
 
 .preset-btn.is-active {
-  color: #fff;
+  color: var(--text);
   border-color: var(--accent-2);
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(56, 189, 248, 0.2));
+  background: color-mix(in srgb, var(--accent-1) 24%, transparent);
 }
 
 /* Custom form */

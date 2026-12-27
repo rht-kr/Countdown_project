@@ -1,5 +1,30 @@
 (() => {
   const STORAGE_KEY = "countdown_studio_events_v1";
+  const PREFS_KEY = "countdown_studio_prefs_v1";
+
+  const THEMES = [
+    { id: "aurora", label: "Aurora" },
+    { id: "gold", label: "Gold" },
+    { id: "sunset", label: "Sunset" },
+    { id: "ocean", label: "Ocean" },
+    { id: "matrix", label: "Matrix" },
+    { id: "frost", label: "Frost" },
+  ];
+
+  const CARD_STYLES = [
+    { id: "glass", label: "Glass" },
+    { id: "neon", label: "Neon" },
+    { id: "minimal", label: "Minimal" },
+    { id: "flip", label: "Retro Flip" },
+  ];
+
+  const FONT_STYLES = [
+    { id: "modern", label: "Modern" },
+    { id: "mono", label: "Mono" },
+    { id: "serif", label: "Serif" },
+    { id: "cyber", label: "Cyber" },
+    { id: "script", label: "Script" },
+  ];
 
   const dayEl = document.getElementById("day");
   const hourEl = document.getElementById("hour");
@@ -23,7 +48,16 @@
   const savedList = document.getElementById("saved-list");
   const fxCanvas = document.getElementById("fx-canvas");
   const presetBtns = Array.from(document.querySelectorAll("[data-preset]"));
-  const themeBtns = Array.from(document.querySelectorAll("[data-theme]"));
+  const themeCycleBtn = document.getElementById("theme-cycle-btn");
+  const styleCycleBtn = document.getElementById("style-cycle-btn");
+  const fontCycleBtn = document.getElementById("font-cycle-btn");
+  const themeNameEl = document.getElementById("theme-name");
+  const styleNameEl = document.getElementById("style-name");
+  const fontNameEl = document.getElementById("font-name");
+  const styleToastEl = document.getElementById("style-toast");
+
+  let toastTimer = null;
+  let prefs = loadPrefs();
 
   let soundEnabled = false;
   let audioCtx = null;
@@ -354,11 +388,73 @@
     }
   });
 
-  themeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.body.dataset.theme = btn.dataset.theme;
-      themeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-    });
+  function loadPrefs() {
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) return { theme: "aurora", cardStyle: "glass", font: "modern", ...JSON.parse(raw) };
+    } catch {
+      // Ignore storage errors
+    }
+    return { theme: "aurora", cardStyle: "glass", font: "modern" };
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function showToast(msg) {
+    window.clearTimeout(toastTimer);
+    styleToastEl.textContent = msg;
+    styleToastEl.hidden = false;
+    toastTimer = window.setTimeout(() => {
+      styleToastEl.hidden = true;
+    }, 1500);
+  }
+
+  function applyPrefs() {
+    const t = THEMES.find((x) => x.id === prefs.theme) || THEMES[0];
+    const s = CARD_STYLES.find((x) => x.id === prefs.cardStyle) || CARD_STYLES[0];
+    const f = FONT_STYLES.find((x) => x.id === prefs.font) || FONT_STYLES[0];
+
+    document.body.dataset.theme = t.id;
+    document.body.dataset.cardStyle = s.id;
+    document.body.dataset.font = f.id;
+    if (themeNameEl) themeNameEl.textContent = t.label;
+    if (styleNameEl) styleNameEl.textContent = s.label;
+    if (fontNameEl) fontNameEl.textContent = f.label;
+  }
+
+  function cycleOption(list, currentId) {
+    const idx = list.findIndex((item) => item.id === currentId);
+    return list[(idx + 1) % list.length];
+  }
+
+  themeCycleBtn?.addEventListener("click", () => {
+    const next = cycleOption(THEMES, prefs.theme);
+    prefs.theme = next.id;
+    applyPrefs();
+    savePrefs();
+    showToast(`🎨 Theme: ${next.label}`);
+  });
+
+  styleCycleBtn?.addEventListener("click", () => {
+    const next = cycleOption(CARD_STYLES, prefs.cardStyle);
+    prefs.cardStyle = next.id;
+    applyPrefs();
+    savePrefs();
+    showToast(`🃏 Style: ${next.label}`);
+  });
+
+  fontCycleBtn?.addEventListener("click", () => {
+    const next = cycleOption(FONT_STYLES, prefs.font);
+    prefs.font = next.id;
+    applyPrefs();
+    savePrefs();
+    showToast(`Aa Text Style: ${next.label}`);
   });
 
   soundBtn.addEventListener("click", () => {
@@ -373,6 +469,7 @@
     playChime();
   });
 
+  applyPrefs();
   renderSaved();
   applyTarget(getNewYearTarget());
   window.setInterval(updateCountdown, 1000);
