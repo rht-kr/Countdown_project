@@ -1,21 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New Year Countdown</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#070816" />
+    <meta name="description" content="Countdown Studio — Live auto-updating New Year & custom event countdown timer with year progress, themes, fireworks celebration, and saved events." />
+    <title>Countdown Studio — New Year &amp; Event Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css?v=2" />
   </head>
-  <body>
-    <h2>&#10084;&#65039; Countdown to &#10084;&#65039;New Year &#10084;&#65039;</h2>
-    <div class="year">2025</div>
-    <div class="countdown">
-      <div id="day">00</div>
-      <div id="hour">00</div>
-      <div id="minute">00</div>
-      <div id="second">00</div>
+  <body data-theme="aurora">
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb--1"></span>
+      <span class="orb orb--2"></span>
+      <span class="orb orb--3"></span>
     </div>
-    <script src="script.js"></script>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="kicker" id="event-kicker">AUTO-UPDATING LIVE COUNTDOWN</span>
+          <h1 id="event-title">Countdown to New Year</h1>
+          <p id="target-date-label">January 1, 2027 · 00:00:00</p>
+        </div>
+
+        <div class="topbar__actions">
+          <div class="theme-dots" role="group" aria-label="Color theme">
+            <button type="button" class="theme-dot is-active" data-theme="aurora" title="Midnight Aurora" aria-label="Aurora theme"></button>
+            <button type="button" class="theme-dot" data-theme="gold" title="Royal Gold" aria-label="Gold theme"></button>
+            <button type="button" class="theme-dot" data-theme="sunset" title="Rose Sunset" aria-label="Sunset theme"></button>
+          </div>
+          <button id="sound-btn" type="button" class="chip-btn" aria-pressed="false" title="Toggle finish chime">
+            🔇 Chime
+          </button>
+          <button id="celebrate-btn" type="button" class="chip-btn chip-btn--accent">
+            🎉 Fireworks
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div id="hero-year" class="hero-year">2027</div>
+
+        <section class="countdown" aria-label="Time remaining" aria-live="off">
+          <div class="time-card">
+            <span class="time-val" id="day">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-card">
+            <span class="time-val" id="hour">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-card">
+            <span class="time-val" id="minute">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="time-card">
+            <span class="time-val" id="second">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </section>
+
+        <p id="celebration-msg" class="celebration-msg" hidden>🎊 Time is up — Happy Celebration! 🎊</p>
+
+        <section class="progress-panel" aria-label="Year progress">
+          <div class="progress-head">
+            <span id="progress-label">2026 Year Progress</span>
+            <strong id="progress-pct">0.00%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </section>
+
+        <section class="presets" aria-label="Quick countdown presets">
+          <button type="button" class="preset-btn is-active" data-preset="new-year">New Year</button>
+          <button type="button" class="preset-btn" data-preset="next-month">Next Month</button>
+          <button type="button" class="preset-btn" data-preset="weekend">This Weekend</button>
+          <button type="button" class="preset-btn" data-preset="hour">+1 Hour</button>
+          <button type="button" class="preset-btn" data-preset="custom-toggle">+ Custom Event</button>
+        </section>
+
+        <form id="custom-form" class="custom-form" hidden>
+          <label>
+            Event Name
+            <input id="custom-name" type="text" maxlength="50" placeholder="e.g. My Birthday, Product Launch" required />
+          </label>
+          <label>
+            Target Date &amp; Time
+            <input id="custom-date" type="datetime-local" required />
+          </label>
+          <button type="submit" class="chip-btn chip-btn--accent">Save &amp; Start</button>
+        </form>
+
+        <section id="saved-section" class="saved-section" hidden>
+          <span class="saved-label">SAVED EVENTS</span>
+          <div id="saved-list" class="saved-list"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p id="local-clock">Local time: --:--:--</p>
+        <p>
+          Built by <a href="https://professional-portfolio-one-mauve.vercel.app" target="_blank" rel="noreferrer">Rohit Kumar</a>
+          · <a href="https://github.com/rht-kr/Countdown_project" target="_blank" rel="noreferrer">Source on GitHub</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="./script.js?v=2"></script>
   </body>
 </html>
